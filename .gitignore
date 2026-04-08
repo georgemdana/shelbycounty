@@ -1,0 +1,15 @@
+# Large source spreadsheets (not needed at runtime)
+*.xlsx
+
+# Raw/uncompressed CSV outputs (use gzip version in data/)
+collierville_voter_roll_optimized.csv
+collierville_voter_roll_event_level.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
