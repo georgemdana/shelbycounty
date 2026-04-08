@@ -317,6 +317,12 @@ def main() -> None:
     with st.sidebar:
         st.header("Filters")
 
+        city_options = sorted(voters["City"].dropna().astype(str).unique().tolist()) if "City" in voters.columns else []
+        selected_cities = st.multiselect("City", city_options, default=city_options)
+
+        zip_options = sorted(voters["Zip"].dropna().astype(str).unique().tolist()) if "Zip" in voters.columns else []
+        selected_zips = st.multiselect("Zip", zip_options, default=zip_options)
+
         precinct_options = sorted(voters["Precinct"].dropna().astype(str).unique().tolist())
         selected_precincts = st.multiselect("Precinct", precinct_options, default=precinct_options)
 
@@ -364,6 +370,10 @@ def main() -> None:
     voters["Times_Voted_In_Selected_Date_Range"] = voters["Times_Voted_In_Selected_Date_Range"].fillna(0).astype(int)
 
     filtered_voters = voters.copy()
+    if selected_cities and "City" in filtered_voters.columns:
+        filtered_voters = filtered_voters[filtered_voters["City"].astype(str).isin(selected_cities)]
+    if selected_zips and "Zip" in filtered_voters.columns:
+        filtered_voters = filtered_voters[filtered_voters["Zip"].astype(str).isin(selected_zips)]
     if selected_precincts:
         filtered_voters = filtered_voters[filtered_voters["Precinct"].astype(str).isin(selected_precincts)]
     if selected_genders:
@@ -393,6 +403,7 @@ def main() -> None:
         "State",
         "Zip",
         "Precinct",
+        "Municipality",
         "Gender",
         "Age",
         "Party_Any_Clean",
